@@ -69,3 +69,19 @@ def test_booking_exactly_available_places(setup_booking):
 
     assert response.status_code == 200
     assert competitions[0]["numberOfPlaces"] == 0
+
+
+def test_booking_cannot_exceed_12_places(setup_booking):
+    client, competitions, clubs = setup_booking
+
+    competitions[0]["numberOfPlaces"] = 20
+
+    response = client.post("/purchasePlaces", data={
+        "competition": "Spring Festival",
+        "club": "Simply Lift",
+        "places": 13
+    })
+
+    assert response.status_code == 200
+    assert competitions[0]["numberOfPlaces"] == 20
+    assert clubs[0]["points"] == 13
