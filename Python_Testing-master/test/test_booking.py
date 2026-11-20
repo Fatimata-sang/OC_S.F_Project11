@@ -1,0 +1,71 @@
+
+import pytest
+import server
+
+
+@pytest.fixture
+def setup_booking(monkeypatch):
+    # Préparer une compétition avec 10 places
+    competitions = [
+        {
+            "name": "Spring Festival",
+            "date": "2026-12-20",
+            "numberOfPlaces": 10
+        }
+    ]
+
+    # Préparer un club avec 13 points
+    clubs = [
+        {
+            "name": "Simply Lift",
+            "email": "john@simplylift.co",
+            "points": 13
+        }
+    ]
+
+    # Remplacer les données de l'application
+    monkeypatch.setattr(server, "competitions", competitions)
+    monkeypatch.setattr(server, "clubs", clubs)
+
+    server.app.config["TESTING"] = True
+
+    return server.app.test_client(), competitions, clubs
+
+
+def test_booking_with_available_places(setup_booking):
+    client, competitions, clubs = setup_booking
+
+    response = client.post("/purchasePlaces", data={
+        "competition": "Spring Festival",
+        "club": "Simply Lift",
+        "places": 5
+    })
+
+    assert response.status_code == 200
+    assert competitions[0]["numberOfPlaces"] == 5
+
+
+def test_booking_exceeding_available_places(setup_booking):
+    client, competitions, clubs = setup_booking
+
+    response = client.post("/purchasePlaces", data={
+        "competition": "Spring Festival",
+        "club": "Simply Lift",
+        "places": 12
+    })
+
+    assert competitions[0]["numberOfPlaces"] == 10
+    assert b"Not enough places available" in response.data
+
+
+def test_booking_exactly_available_places(setup_booking):
+    client, competitions, clubs = setup_booking
+
+    response = client.post("/purchasePlaces", data={
+        "competition": "Spring Festival",
+        "club": "Simply Lift",
+        "places": 10
+    })
+
+    assert response.status_code == 200
+    assert competitions[0]["numberOfPlaces"] == 0

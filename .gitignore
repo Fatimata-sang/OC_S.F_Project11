@@ -1,0 +1,14 @@
+# Environnements virtuels
+virtualenv/
+venv/
+.venv/
+
+# Configuration IDE
+.idea/
+
+# Fichiers Python temporaires
+__pycache__/
+*.pyc
+
+# Cache pytest
+.pytest_cache/
