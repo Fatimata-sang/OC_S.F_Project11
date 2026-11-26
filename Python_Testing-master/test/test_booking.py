@@ -130,3 +130,18 @@ def test_booking_rejects_zero_places(setup_booking):
     assert competitions[0]["numberOfPlaces"] == 10
     assert clubs[0]["points"] == 13
     assert b"at least one place" in response.data
+
+
+def test_booking_rejects_negative_places(setup_booking):
+    client, competitions, clubs = setup_booking
+
+    response = client.post("/purchasePlaces", data={
+        "competition": "Spring Festival",
+        "club": "Simply Lift",
+        "places": -3
+    })
+
+    assert response.status_code == 200
+    assert competitions[0]["numberOfPlaces"] == 10
+    assert clubs[0]["points"] == 13
+    assert b"You must book at least one place" in response.data
