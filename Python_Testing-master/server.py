@@ -45,7 +45,15 @@ def book(competition,club):
 def purchasePlaces():
     competition = [c for c in competitions if c['name'] == request.form['competition']][0]
     club = [c for c in clubs if c['name'] == request.form['club']][0]
-    placesRequired = int(request.form['places'])
+    try:
+        placesRequired = int(request.form['places'])
+    except ValueError:
+        flash('Please enter a valid number of places.')
+        return render_template(
+            'welcome.html',
+            club=club,
+            competitions=competitions
+        )
     if placesRequired <= 0:
         flash('You must book at least one place.')
         return render_template(
