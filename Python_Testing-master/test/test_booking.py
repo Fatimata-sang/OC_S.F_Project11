@@ -187,3 +187,18 @@ def test_booking_rejects_unknown_club(setup_booking):
     assert response.location.endswith("/")
     assert competitions[0]["numberOfPlaces"] == 10
     assert clubs[0]["points"] == 13
+
+
+def test_booking_rejects_unknown_competition(setup_booking):
+    client, competitions, clubs = setup_booking
+
+    response = client.post("/purchasePlaces", data={
+        "competition": "Unknown Competition",
+        "club": "Simply Lift",
+        "places": 3
+    })
+
+    assert response.status_code == 302
+    assert response.location.endswith("/")
+    assert competitions[0]["numberOfPlaces"] == 10
+    assert clubs[0]["points"] == 13
