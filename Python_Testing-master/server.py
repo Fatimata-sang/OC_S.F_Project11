@@ -46,8 +46,8 @@ def purchasePlaces():
     competition = [c for c in competitions if c['name'] == request.form['competition']][0]
     club = [c for c in clubs if c['name'] == request.form['club']][0]
     try:
-        placesRequired = int(request.form['places'])
-    except ValueError:
+        placesRequired = int(request.form.get('places', ''))
+    except (ValueError, TypeError):
         flash('Please enter a valid number of places.')
         return render_template(
             'welcome.html',

@@ -159,3 +159,16 @@ def test_booking_rejects_non_numeric_places(setup_booking):
     assert response.status_code == 200
     assert competitions[0]["numberOfPlaces"] == 10
     assert clubs[0]["points"] == 13
+
+
+def test_booking_rejects_missing_places(setup_booking):
+    client, competitions, clubs = setup_booking
+
+    response = client.post("/purchasePlaces", data={
+        "competition": "Spring Festival",
+        "club": "Simply Lift"
+    })
+
+    assert response.status_code == 200
+    assert competitions[0]["numberOfPlaces"] == 10
+    assert clubs[0]["points"] == 13
