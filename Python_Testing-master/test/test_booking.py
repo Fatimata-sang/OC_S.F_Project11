@@ -250,3 +250,42 @@ def test_book_rejects_unknown_club(setup_booking):
         assert competitions[0]["numberOfPlaces"] == 10
         assert clubs[0]["points"] == 13
 
+
+def test_points_page_is_public(setup_booking):
+    client, competitions, clubs = setup_booking
+
+    response = client.get("/points")
+
+    assert response.status_code == 200
+    assert b"Club Leaderboard" in response.data
+    assert b"Simply Lift" in response.data
+
+
+def test_points_page_displays_clubs_in_descending_order(setup_booking):
+    client, competitions, clubs = setup_booking
+
+    clubs.extend([
+        {
+            "name": "Iron Temple",
+            "email": "admin@irontemple.com",
+            "points": 4
+        },
+        {
+            "name": "She Lifts",
+            "email": "kate@shelifts.co.uk",
+            "points": 12
+        }
+    ])
+
+    response = client.get("/points")
+
+    assert response.status_code == 200
+
+    content = response.data.decode("utf-8")
+
+    simply_lift_position = content.index("Simply Lift")
+    she_lifts_position = content.index("She Lifts")
+    iron_temple_position = content.index("Iron Temple")
+
+    assert simply_lift_position < she_lifts_position
+    assert she_lifts_position < iron_temple_position

@@ -1,0 +1,24 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club Leaderboard | GUDLFT</title>
+</head>
+<body>
+    <h1>Club Leaderboard</h1>
+
+    <h2>Ranking of clubs by points</h2>
+
+    <ol>
+        {% for club in clubs %}
+        <li>
+            {{ club['name'] }} - {{ club['points'] }} points
+        </li>
+        {% endfor %}
+    </ol>
+
+    <a href="{{ url_for('index') }}">Back to home</a>
+</body>
+</html>

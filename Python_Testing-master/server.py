@@ -108,7 +108,9 @@ def purchasePlaces():
             club=club,
             competitions=competitions
         )
-    if placesRequired > club['points']:
+    clubPoints = int(club['points'])
+
+    if placesRequired > clubPoints:
         flash('Not enough points available.')
         return render_template(
             'welcome.html',
@@ -127,7 +129,7 @@ def purchasePlaces():
         )
 
     competition['numberOfPlaces'] = availablePlaces - placesRequired
-    club['points'] -= placesRequired
+    club['points'] = clubPoints - placesRequired
 
     flash('Great-booking complete!')
     return render_template(
@@ -137,7 +139,14 @@ def purchasePlaces():
     )
 
 
-# TODO: Add route for points display
+@app.route('/points')
+def points():
+    sorted_clubs = sorted(
+        clubs,
+        key=lambda club: int(club['points']),
+        reverse=True
+    )
+    return render_template('points.html', clubs=sorted_clubs)
 
 
 @app.route('/logout')
