@@ -229,7 +229,6 @@ def test_show_summary_rejects_unknown_email(setup_booking):
     assert response.location.endswith("/")
 
 
-
 def test_show_summary_rejects_missing_email(setup_booking):
     client, competitions, clubs = setup_booking
 
@@ -237,3 +236,17 @@ def test_show_summary_rejects_missing_email(setup_booking):
 
     assert response.status_code == 302
     assert response.location.endswith("/")
+
+
+def test_book_rejects_unknown_club(setup_booking):
+        client, competitions, clubs = setup_booking
+
+        response = client.get(
+            "/book/Spring Festival/Unknown Club"
+        )
+
+        assert response.status_code == 302
+        assert response.location.endswith("/")
+        assert competitions[0]["numberOfPlaces"] == 10
+        assert clubs[0]["points"] == 13
+
