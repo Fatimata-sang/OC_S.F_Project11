@@ -1,4 +1,3 @@
-
 import pytest
 import server
 
@@ -85,6 +84,8 @@ def test_booking_cannot_exceed_12_places(setup_booking):
     assert response.status_code == 200
     assert competitions[0]["numberOfPlaces"] == 20
     assert clubs[0]["points"] == 13
+
+
 def test_booking_cannot_exceed_club_points(setup_booking):
     client, competitions, clubs = setup_booking
 
@@ -100,3 +101,17 @@ def test_booking_cannot_exceed_club_points(setup_booking):
     assert response.status_code == 200
     assert competitions[0]["numberOfPlaces"] == 20
     assert clubs[0]["points"] == 8
+
+
+def test_booking_deducts_club_points(setup_booking):
+    client, competitions, clubs = setup_booking
+
+    response = client.post("/purchasePlaces", data={
+        "competition": "Spring Festival",
+        "club": "Simply Lift",
+        "places": 5
+    })
+
+    assert response.status_code == 200
+    assert clubs[0]["points"] == 8
+    assert competitions[0]["numberOfPlaces"] == 5
