@@ -43,8 +43,18 @@ def book(competition,club):
 
 @app.route('/purchasePlaces', methods=['POST'])
 def purchasePlaces():
-    competition = [c for c in competitions if c['name'] == request.form['competition']][0]
-    club = [c for c in clubs if c['name'] == request.form['club']][0]
+    competition = next(
+        (c for c in competitions if c['name'] == request.form.get('competition')),
+        None
+    )
+    club = next(
+        (c for c in clubs if c['name'] == request.form.get('club')),
+        None
+    )
+
+    if competition is None or club is None:
+        flash('Unknown club or competition. Please try again.')
+        return redirect(url_for('index'))
     try:
         placesRequired = int(request.form.get('places', ''))
     except (ValueError, TypeError):
