@@ -116,6 +116,9 @@ def test_booking_deducts_club_points(setup_booking):
     assert clubs[0]["points"] == 8
     assert competitions[0]["numberOfPlaces"] == 5
 
+    # Vérifier que les points actualisés sont affichés
+    assert b"Points available: 8" in response.data
+
 
 def test_booking_rejects_zero_places(setup_booking):
     client, competitions, clubs = setup_booking
