@@ -1,5 +1,9 @@
 import json
-from flask import Flask,render_template,request,redirect,flash,url_for
+from datetime import datetime
+from flask import Flask, render_template, request, redirect, flash, url_for
+
+app = Flask(__name__)
+app.secret_key = 'something_special'
 
 
 def loadClubs():
@@ -14,11 +18,19 @@ def loadCompetitions():
          return listOfCompetitions
 
 
-app = Flask(__name__)
-app.secret_key = 'something_special'
-
 competitions = loadCompetitions()
 clubs = loadClubs()
+
+
+def competition_has_passed(competition):
+    competition_date = datetime.fromisoformat(competition['date'])
+
+    # Si seule la date est fournie (YYYY-MM-DD)
+    if len(competition['date']) == 10:
+        return competition_date.date() < datetime.now().date()
+
+    # Si la date et l'heure sont fournies
+    return competition_date <= datetime.now()
 
 @app.route('/')
 def index():
@@ -58,6 +70,13 @@ def book(competition, club):
         (c for c in competitions if c['name'] == competition),
         None
     )
+    if competition_has_passed(foundCompetition):
+        flash('You cannot book a place for a past competition.')
+        return render_template(
+            'welcome.html',
+            club=foundClub,
+            competitions=competitions
+        )
 
     if foundClub is None or foundCompetition is None:
         flash("Unknown club or competition. Please try again.")
@@ -71,6 +90,7 @@ def book(competition, club):
 
 
 
+
 @app.route('/purchasePlaces', methods=['POST'])
 def purchasePlaces():
     competition = next(
@@ -81,6 +101,17 @@ def purchasePlaces():
         (c for c in clubs if c['name'] == request.form.get('club')),
         None
     )
+    if competition is None or club is None:
+        flash('Unknown club or competition. Please try again.')
+        return redirect(url_for('index'))
+
+    if competition_has_passed(competition):
+        flash('You cannot book a place for a past competition.')
+        return render_template(
+            'welcome.html',
+            club=club,
+            competitions=competitions
+        )
 
     if competition is None or club is None:
         flash('Unknown club or competition. Please try again.')
@@ -156,6 +187,5 @@ def logout():
 
 if __name__ == '__main__':
     app.run(debug=True)
-
 
 

@@ -289,3 +289,31 @@ def test_points_page_displays_clubs_in_descending_order(setup_booking):
 
     assert simply_lift_position < she_lifts_position
     assert she_lifts_position < iron_temple_position
+
+
+def test_book_rejects_past_competition(setup_booking):
+    client, competitions, clubs = setup_booking
+
+    competitions[0]["date"] = "2020-03-27 10:00:00"
+
+    response = client.get("/book/Spring Festival/Simply Lift")
+
+    assert response.status_code == 200
+    assert b"past competition" in response.data.lower()
+
+
+def test_purchase_rejects_past_competition(setup_booking):
+    client, competitions, clubs = setup_booking
+
+    competitions[0]["date"] = "2020-03-27 10:00:00"
+
+    response = client.post("/purchasePlaces", data={
+        "competition": "Spring Festival",
+        "club": "Simply Lift",
+        "places": "2"
+    })
+
+    assert response.status_code == 200
+    assert b"past competition" in response.data.lower()
+    assert competitions[0]["numberOfPlaces"] == 10
+    assert clubs[0]["points"] == 13
