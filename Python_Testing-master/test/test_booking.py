@@ -224,12 +224,14 @@ def test_booking_rejects_missing_club(setup_booking):
 def test_show_summary_rejects_unknown_email(setup_booking):
     client, competitions, clubs = setup_booking
 
-    response = client.post("/showSummary", data={
-        "email": "unknown@example.com"
-    })
+    response = client.post(
+        "/showSummary",
+        data={"email": "unknown@example.com"},
+        follow_redirects=True
+    )
 
-    assert response.status_code == 302
-    assert response.location.endswith("/")
+    assert response.status_code == 200
+    assert b"Club not found. Please check your email address." in response.data
 
 
 def test_show_summary_rejects_missing_email(setup_booking):
