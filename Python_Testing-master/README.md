@@ -1,51 +1,210 @@
-# gudlift-registration
+# GÜDLFT – Competition Booking Application
 
-1. Why
+## 1. Project Overview
 
+GÜDLFT is a lightweight competition booking platform developed with Flask.
 
-    This is a proof of concept (POC) project to show a light-weight version of our competition booking platform. The aim is the keep things as light as possible, and use feedback from the users to iterate.
+The application allows club secretaries to access their club information and book places in sports competitions using their available club points.
 
-2. Getting Started
+The project uses JSON files for data storage and Flask for the web application.
 
-    This project uses the following technologies:
+## 2. Technologies
 
-    * Python v3.x+
+- Python 3.10
+- Flask 3.1.3
+- HTML and Jinja2
+- JSON
+- pytest
+- pytest-cov
+- Locust
 
-    * [Flask](https://flask.palletsprojects.com/en/1.1.x/)
+## 3. Project Structure
 
-        Whereas Django does a lot of things for us out of the box, Flask allows us to add only what we need. 
-     
+```text
+python_Testing-master/
+│
+├── server.py
+├── clubs.json
+├── competitions.json
+├── requirements.txt
+├── locustfile.py
+├── README.md
+│
+├── templates/
+│   ├── index.html
+│   ├── welcome.html
+│   └── points.html
+│
+└── test/
+    └── test_booking.py
+```
 
-    * [Virtual environment](https://virtualenv.pypa.io/en/stable/installation.html)
+## 4. Installation
 
-        This ensures you'll be able to install the correct packages without interfering with Python on your machine.
+### Prerequisites
 
-        Before you begin, please ensure you have this installed globally. 
+- Python 3.10 or later
+- Git
+- pip
 
+### Clone the repository
 
-3. Installation
+Clone the project repository from GitHub and navigate to the project directory.
 
-    - After cloning, change into the directory and type <code>virtualenv .</code>. This will then set up a a virtual python environment within that directory.
+### Create a virtual environment
 
-    - Next, type <code>source bin/activate</code>. You should see that your command prompt has changed to the name of the folder. This means that you can install packages in here without affecting affecting files outside. To deactivate, type <code>deactivate</code>
+On Windows PowerShell:
 
-    - Rather than hunting around for the packages you need, you can install in one step. Type <code>pip install -r requirements.txt</code>. This will install all the packages listed in the respective file. If you install a package, make sure others know by updating the requirements.txt file. An easy way to do this is <code>pip freeze > requirements.txt</code>
+```powershell
+python -m venv virtualenv
+```
 
-    - Flask requires that you set an environmental variable to the python file. However you do that, you'll want to set the file to be <code>server.py</code>. Check [here](https://flask.palletsprojects.com/en/1.1.x/quickstart/#a-minimal-application) for more details
+Activate it:
 
-    - You should now be ready to test the application. In the directory, type either <code>flask run</code> or <code>python -m flask run</code>. The app should respond with an address you should be able to go to using your browser.
+```powershell
+.\virtualenv\Scripts\Activate.ps1
+```
 
-4. Current Setup
+### Install dependencies
 
-    The app is powered by [JSON files](https://www.tutorialspoint.com/json/json_quick_guide.htm). This is to get around having a DB until we actually need one. The main ones are:
-     
-    * competitions.json - list of competitions
-    * clubs.json - list of clubs with relevant information. You can look here to see what email addresses the app will accept for login.
+```powershell
+python -m pip install -r requirements.txt
+```
 
-5. Testing
+## 5. Run the Application
 
-    You are free to use whatever testing framework you like-the main thing is that you can show what tests you are using.
+Start the Flask application:
 
-    We also like to show how well we're testing, so there's a module called 
-    [coverage](https://coverage.readthedocs.io/en/coverage-5.1/) you should add to your project.
+```powershell
+python server.py
+```
+
+Open the application in your browser:
+
+http://127.0.0.1:5000
+
+## 6. Application Features
+
+### Club secretary access
+
+Club secretaries can enter their registered email address to access their club information.
+
+### Competition bookings
+
+The application allows clubs to book available competition places using their points.
+
+Booking rules:
+- A maximum of 12 places per booking.
+- A club cannot book more places than the competition has available.
+- A club cannot spend more points than it owns.
+- Zero, negative, missing or non-numeric booking values are rejected.
+- Unknown clubs and competitions are handled with error messages.
+- Past competitions cannot be booked.
+
+### Points management
+
+Club points are automatically deducted after a successful booking.
+
+### Public leaderboard
+
+The public `/points` page displays clubs ranked by their available points.
+
+No login is required to access the leaderboard.
+
+## 7. Data Storage
+
+The application uses JSON files instead of a database.
+
+- `clubs.json`: stores club names, email addresses and points.
+- `competitions.json`: stores competition names, dates and available places.
+
+## 8. Automated Testing
+
+The project uses pytest for automated tests and pytest-cov for code coverage.
+
+Run all tests:
+
+```powershell
+python -m pytest -v
+```
+
+Run tests with coverage:
+
+```powershell
+python -m pytest --cov=server --cov-report=term-missing
+```
+
+### Latest QA test results
+
+- Total tests: 20
+- Passed: 20
+- Failed: 0
+- Code coverage: 93%
+- Required minimum coverage: 60%
+
+## 9. Performance Testing with Locust
+
+Locust is used to test application performance.
+
+Start the Flask application:
+
+```powershell
+python server.py
+```
+
+Open a second terminal, activate the virtual environment and run:
+
+```powershell
+python -m locust -f locustfile.py --host http://127.0.0.1:5000
+```
+
+Open the Locust interface:
+
+http://localhost:8089
+
+Configure the number of users and the spawn rate before starting the test.
+
+### Latest observed performance results
+
+- Users configured: 6
+- Total requests: 12
+- Failures: 0
+- Average response time: 16.71 ms
+- Median response time: 10 ms
+- 95th percentile: 66 ms
+- Maximum response time: 66 ms
+
+Note: These measurements are based on a small sample and do not represent a sustained load test.
+
+## 10. Git Branching Strategy
+
+The project uses separate branches for bug fixes and new features.
+
+Examples:
+
+- `bug/descriptive-name`
+- `feature/descriptive-name`
+- `improvement/descriptive-name`
+
+The `main` branch is the source of truth.
+
+The `QA` branch consolidates changes for testing and review.
+
+Changes should only be merged into `main` after approval.
+
+## 11. QA Status
+
+The current QA branch includes the implemented fixes and features.
+
+Latest verification:
+- 20 automated tests passed.
+- 93% code coverage.
+- No failures in the latest Locust run.
+
+The project is prepared for QA review.
+
+## 12. Author
+
+GÜDLFT – Competition Booking Application  
+QA project.
 
