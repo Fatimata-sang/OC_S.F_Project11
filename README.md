@@ -18,28 +18,7 @@ The project uses JSON files for data storage and Flask for the web application.
 - pytest-cov
 - Locust
 
-## 3. Project Structure
-
-```text
-python_Testing-master/
-│
-├── server.py
-├── clubs.json
-├── competitions.json
-├── requirements.txt
-├── locustfile.py
-├── README.md
-│
-├── templates/
-│   ├── index.html
-│   ├── welcome.html
-│   └── points.html
-│
-└── test/
-    └── test_booking.py
-```
-
-## 4. Installation
+## 3. Installation
 
 ### Prerequisites
 
@@ -71,7 +50,7 @@ Activate it:
 python -m pip install -r requirements.txt
 ```
 
-## 5. Run the Application
+## 4. Run the Application
 
 Start the Flask application:
 
@@ -83,7 +62,7 @@ Open the application in your browser:
 
 http://127.0.0.1:5000
 
-## 6. Application Features
+## 5. Application Features
 
 ### Club secretary access
 
@@ -111,14 +90,14 @@ The public `/points` page displays clubs ranked by their available points.
 
 No login is required to access the leaderboard.
 
-## 7. Data Storage
+## 6. Data Storage
 
 The application uses JSON files instead of a database.
 
 - `clubs.json`: stores club names, email addresses and points.
 - `competitions.json`: stores competition names, dates and available places.
 
-## 8. Automated Testing
+## 7. Automated Testing
 
 The project uses pytest for automated tests and pytest-cov for code coverage.
 
@@ -142,7 +121,7 @@ python -m pytest --cov=server --cov-report=term-missing
 - Code coverage: 93%
 - Required minimum coverage: 60%
 
-## 9. Performance Testing with Locust
+## 8. Performance Testing with Locust
 
 Locust is used to test application performance.
 
@@ -176,7 +155,7 @@ Configure the number of users and the spawn rate before starting the test.
 
 Note: These measurements are based on a small sample and do not represent a sustained load test.
 
-## 10. Git Branching Strategy
+## 9. Git Branching Strategy
 
 The project uses separate branches for bug fixes and new features.
 
@@ -192,19 +171,4 @@ The `QA` branch consolidates changes for testing and review.
 
 Changes should only be merged into `main` after approval.
 
-## 11. QA Status
-
-The current QA branch includes the implemented fixes and features.
-
-Latest verification:
-- 20 automated tests passed.
-- 93% code coverage.
-- No failures in the latest Locust run.
-
-The project is prepared for QA review.
-
-## 12. Author
-
-GÜDLFT – Competition Booking Application  
-QA project.
 
